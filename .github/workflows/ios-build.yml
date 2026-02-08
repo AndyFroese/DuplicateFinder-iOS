@@ -1,0 +1,93 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Ermöglicht manuelles Auslösen
+
+jobs:
+  build:
+    name: Build iOS App
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+
+    - name: Show Xcode version
+      run: xcode-select -p
+
+    - name: Install dependencies (if needed)
+      run: |
+        # Hier können Sie Pod install oder andere Dependencies hinzufügen
+        echo "No dependencies to install"
+
+    - name: Build app (Debug)
+      run: |
+        cd DuplicateFinder.xcodeproj/..
+        xcodebuild -project DuplicateFinder.xcodeproj \
+          -scheme DuplicateFinder \
+          -configuration Debug \
+          -sdk iphonesimulator \
+          -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+          clean build \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO
+
+    - name: Archive app (Release - für echtes Gerät)
+      if: github.event_name == 'push'
+      run: |
+        cd DuplicateFinder.xcodeproj/..
+        xcodebuild -project DuplicateFinder.xcodeproj \
+          -scheme DuplicateFinder \
+          -configuration Release \
+          -archivePath $PWD/build/DuplicateFinder.xcarchive \
+          archive \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO || echo "Archive failed (expected without signing)"
+
+    - name: Build for Simulator (IPA alternative)
+      run: |
+        cd DuplicateFinder.xcodeproj/..
+        xcodebuild -project DuplicateFinder.xcodeproj \
+          -scheme DuplicateFinder \
+          -configuration Release \
+          -sdk iphonesimulator \
+          -derivedDataPath build/DerivedData \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO
+
+    - name: Create App Bundle
+      run: |
+        cd DuplicateFinder.xcodeproj/..
+        mkdir -p build/output
+        # Finde die .app Datei
+        find build/DerivedData -name "*.app" -exec cp -R {} build/output/ \;
+        ls -la build/output/
+
+    - name: Upload App Bundle
+      uses: actions/upload-artifact@v4
+      with:
+        name: DuplicateFinder-iOS-Simulator
+        path: build/output/*.app
+        retention-days: 30
+
+    - name: Build Summary
+      run: |
+        echo "✅ iOS Build erfolgreich!"
+        echo "📱 Die App kann im Artifacts-Bereich heruntergeladen werden"
+        echo "ℹ️  Dies ist eine Simulator-Build (nicht signiert)"
+        echo ""
+        echo "Für eine signierte Version für echte Geräte:"
+        echo "1. Apple Developer Account erforderlich"
+        echo "2. Zertifikate und Provisioning Profile als GitHub Secrets hinzufügen"
+        echo "3. fastlane für automatisches Signing verwenden"
