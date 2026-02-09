@@ -15,7 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1111111111111111111111E /* DuplicateFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuplicateFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1111111111111111111114A /* DuplicateFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuplicateFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1111111111111111111111B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A1111111111111111111111D /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		A1111111111111111111111F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -51,7 +51,7 @@
 		A1111111111111111111113D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1111111111111111111111E /* DuplicateFinder.app */,
+				A1111111111111111111114A /* DuplicateFinder.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,7 +81,7 @@
 			);
 			name = DuplicateFinder;
 			productName = DuplicateFinder;
-			productReference = A1111111111111111111111E /* DuplicateFinder.app */;
+			productReference = A1111111111111111111114A /* DuplicateFinder.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
